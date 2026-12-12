@@ -1,5 +1,5 @@
 project('budgie-classic-alttab-switcher', ['c', 'vala'],
-  version: '0.1.1',
+  version: '0.1.2',
   license: 'GPL-2.0-or-later',
   meson_version: '>= 0.60.0',
 )
@@ -40,13 +40,33 @@ config_vala = configure_file(
   configuration: conf,
 )
 
+sources = files(
+  'src/main.vala',
+  'src/app.vala',
+  'src/util.vala',
+  'src/keybindings.vala',
+
+  # Logic: which windows, which one is selected, what colors
+  'src/model/window-list.vala',
+  'src/model/switcher.vala',
+  'src/model/palette.vala',
+
+  # Finding an icon for a window
+  'src/icons/app-key.vala',
+  'src/icons/desktop-index.vala',
+  'src/icons/steam-library.vala',
+  'src/icons/icon-resolver.vala',
+
+  # Drawing it and taking input
+  'src/ui/tile.vala',
+  'src/ui/release-watcher.vala',
+  'src/ui/theme.vala',
+  'src/ui/switcher-window.vala',
+)
+
 executable(meson.project_name(),
   config_vala,
-  'src/main.vala',
-  'src/keybindings.vala',
-  'src/switcher.vala',
-  'src/icons.vala',
-  'src/theme.vala',
+  sources,
   dependencies: deps,
   install: true,
 )
